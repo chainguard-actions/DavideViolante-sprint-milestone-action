@@ -1,15 +1,59 @@
-# DavideViolante/sprint-milestone-action
+# Sprint Milestone Action
+[![](https://github.com/davideviolante/sprint-milestone-action/workflows/Node.js%20CI/badge.svg)](https://github.com/DavideViolante/sprint-milestone-action/actions?query=workflow%3A%22Node.js+CI%22) [![Coverage Status](https://coveralls.io/repos/github/DavideViolante/sprint-milestone-action/badge.svg?branch=master)](https://coveralls.io/github/DavideViolante/sprint-milestone-action?branch=master) [![Maintainability](https://api.codeclimate.com/v1/badges/60f9b3a6b4177a0bfe77/maintainability)](https://codeclimate.com/github/DavideViolante/sprint-milestone-action/maintainability) [![Donate](https://img.shields.io/badge/paypal-donate-179BD7.svg)](https://www.paypal.me/dviolante)
 
-Automatically generate Milestones to manage sprints
+Automatically generate milestones to manage sprints.
 
-Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at [https://github.com/DavideViolante/sprint-milestone-action](https://github.com/DavideViolante/sprint-milestone-action).
+## How it works
+1. Get the current milestones
+2. Get the milestone with the highest due date
+3. Generate a new milestone using that `due date` + `sprint-duration` weeks (see inputs below)
 
-## Versions
+## Inputs
 
-| Version | Tag | Upstream commit |
-|---------|-----|-----------------|
-| v2.1.4 | [`v2.1.4`](https://github.com/chainguard-actions/DavideViolante-sprint-milestone-action/tree/v2.1.4) | [`2b6942f`](https://github.com/DavideViolante/sprint-milestone-action/commit/2b6942fa398448a68ac88a87c76c455513c3182a) |
-| v2.3.0 | [`v2.3.0`](https://github.com/chainguard-actions/DavideViolante-sprint-milestone-action/tree/v2.3.0) | [`774df24`](https://github.com/DavideViolante/sprint-milestone-action/commit/774df24767b1a416c12c3d56eaaffed0d75d85dd) |
+### sprint-duration
+
+The duration of the sprint expressed in weeks. Default is `1`.
+
+## Outputs
+
+### milestone-number
+
+The new milestone number.
+
+### milestone-title
+
+The new milestone title.
+
+### milestone-due_on
+
+The new milestone due on.
+
+## Example usage
+
+```yaml
+name: Sprint Milestone
+
+on:
+  schedule:
+    # Every monday at 12UTC, create the new milestone
+    - cron: "0 12 * * 1"
+
+jobs:
+  sprint_milestone:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: davideviolante/sprint-milestone-action@v2.2.1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        sprint-duration: 2 # Default is 1
+```
+
+## Bug or feedback?
+Please open an issue.
+
+## Author
+- [Davide Violante](https://github.com/DavideViolante)
 
 ## Privacy
 
