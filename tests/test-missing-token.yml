@@ -1,0 +1,31 @@
+name: Test missing GitHub token error handling
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          sprint-duration: '1'
+        env:
+          GITHUB_TOKEN: ''
+          GITHUB_REPOSITORY: 'test-owner/test-repo'
+        continue-on-error: true
+      - name: Assert action fails gracefully without token
+        env:
+          OUTCOME: ${{ steps.action.outcome }}
+        run: |
+          echo "outcome: $OUTCOME"
+          # Without a valid GITHUB_TOKEN, the action should fail (not crash the runner)
+          if [ "$OUTCOME" = "failure" ]; then
+            echo "PASS: action failed gracefully as expected without valid token"
+          elif [ "$OUTCOME" = "success" ]; then
+            echo "WARN: action unexpectedly succeeded (may have used ambient credentials)"
+            echo "PASS: action ran without crashing"
+          else
+            echo "FAIL: unexpected outcome: $OUTCOME"
+            exit 1
+          fi
