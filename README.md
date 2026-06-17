@@ -1,1 +1,15 @@
-# DavideViolante-sprint-milestone-action
+# DavideViolante/sprint-milestone-action
+
+Automatically generate Milestones to manage sprints
+
+Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at [https://github.com/DavideViolante/sprint-milestone-action](https://github.com/DavideViolante/sprint-milestone-action).
+
+## Versions
+
+| Version | Tag | Upstream commit |
+|---------|-----|-----------------|
+| v2.3.0 | [`v2.3.0`](https://github.com/chainguard-actions/DavideViolante-sprint-milestone-action/tree/v2.3.0) | [`774df24`](https://github.com/DavideViolante/sprint-milestone-action/commit/774df24767b1a416c12c3d56eaaffed0d75d85dd) |
+
+## Privacy
+
+This Action contacts Chainguard's licensing server to verify authorization. Connection metadata (IP address, GitHub repository identifier, timestamp, and any metadata encoded in the auth token) is transmitted to Chainguard, Inc. even if authorization is denied in accordance with our [Privacy Notice](https://www.chainguard.dev/legal/privacy-notice)
