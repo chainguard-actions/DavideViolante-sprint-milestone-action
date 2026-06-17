@@ -1,0 +1,32 @@
+{
+  "name": "sprint-milestone-action",
+  "version": "2.1.4",
+  "description": "Automatically create Milestones to manage sprints",
+  "scripts": {
+    "build": "ncc build index.js",
+    "lint": "eslint ./",
+    "test": "nyc mocha",
+    "coverage": "nyc --reporter=lcov --reporter=text mocha"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DavideViolante/sprint-milestone-action.git"
+  },
+  "author": "Davide Violante",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/DavideViolante/sprint-milestone-action/issues"
+  },
+  "homepage": "https://github.com/DavideViolante/sprint-milestone-action#readme",
+  "dependencies": {
+    "@actions/core": "^1.9.1",
+    "axios": "^0.27.2",
+    "moment": "^2.29.4"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.34.0",
+    "eslint": "^8.23.0",
+    "mocha": "^10.0.0",
+    "nyc": "^15.1.0"
+  }
+}
