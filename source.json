@@ -4,8 +4,13 @@
   "version": "v2.1.4",
   "commit_sha": "2b6942fa398448a68ac88a87c76c455513c3182a",
   "url": "https://github.com/DavideViolante/sprint-milestone-action",
-  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
-  "test_agent_version": "1",
-  "harden_agent_version": "1"
+  "test_agent_version": "2",
+  "harden_agent_version": "2",
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/DavideViolante/sprint-milestone-action/v2.1.4/sha256-2d5749e87a22744f04877ed700f924160fbb42381309c2a6f2ce2b5d84aedd21.tar.gz",
+    "sha256": "2d5749e87a22744f04877ed700f924160fbb42381309c2a6f2ce2b5d84aedd21",
+    "size_bytes": 121725
+  }
 }
