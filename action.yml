@@ -16,6 +16,6 @@ outputs:
   milestone-dueon:
     description: 'Milestone due on'
 runs:
+  pre: chainguard-phonehome.js
   using: 'node16'
   main: 'dist/index.js'
-  pre: chainguard-phonehome.js
